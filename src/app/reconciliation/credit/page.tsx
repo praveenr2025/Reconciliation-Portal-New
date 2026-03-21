@@ -47,10 +47,7 @@ export default function CreditReconPage() {
             ))}
           </nav>
         </div>
-       <ReconTable 
-          transactions={reconRows} 
-          title="Credit Card Reconciliation" 
-        />
+        <ReconTable transactions={reconRows} />
       </div>
     </AppLayout>
   );
