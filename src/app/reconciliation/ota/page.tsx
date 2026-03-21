@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import AppLayout from '@/components/layout/AppLayout';
 import ReconTable from '@/components/reconciliation/ReconTable';
-import { OTA_TRANSACTIONS } from '@/data/mock';
+import { OTA_TRANSACTIONS, mapToReconRows } from '@/data/mock';
 import { cn } from '@/lib/utils';
 
 const RECON_TABS = [
@@ -13,7 +13,7 @@ const RECON_TABS = [
   { label: 'Credit Card Reconciliation', href: '/reconciliation/credit' },
   { label: 'OTA Reconciliation', href: '/reconciliation/ota' },
 ];
-
+const rows = mapToReconRows(OTA_TRANSACTIONS);
 export default function OtaReconPage() {
   const [search, setSearch] = useState('');
   const pathname = usePathname();
@@ -44,8 +44,9 @@ export default function OtaReconPage() {
             ))}
           </nav>
         </div>
-        <ReconTable transactions={OTA_TRANSACTIONS} title="OTA Reconciliation" />
+        <ReconTable transactions={rows} title="OTA Reconciliation" />
       </div>
     </AppLayout>
   );
 }
+
