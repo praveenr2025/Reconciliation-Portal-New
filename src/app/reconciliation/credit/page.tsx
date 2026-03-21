@@ -14,7 +14,7 @@ const RECON_TABS = [
   { label: 'OTA Reconciliation', href: '/reconciliation/ota' },
 ];
 
-const reconRows = mapToReconRows(CREDIT_TRANSACTIONS);
+const rows = mapToReconRows(CREDIT_TRANSACTIONS);
 
 export default function CreditReconPage() {
   const [search, setSearch] = useState('');
