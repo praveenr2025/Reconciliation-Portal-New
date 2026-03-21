@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import AppLayout from '@/components/layout/AppLayout';
 import ReconTable from '@/components/reconciliation/ReconTable';
 import { CREDIT_TRANSACTIONS } from '@/data/mock';
+import { mapToReconRows } from '@/data/mock';
 import { cn } from '@/lib/utils';
 
 const RECON_TABS = [
@@ -13,6 +14,8 @@ const RECON_TABS = [
   { label: 'Credit Card Reconciliation', href: '/reconciliation/credit' },
   { label: 'OTA Reconciliation', href: '/reconciliation/ota' },
 ];
+
+const reconRows = mapToReconRows(CREDIT_TRANSACTIONS);
 
 export default function CreditReconPage() {
   const [search, setSearch] = useState('');
@@ -44,7 +47,10 @@ export default function CreditReconPage() {
             ))}
           </nav>
         </div>
-        <ReconTable transactions={CREDIT_TRANSACTIONS} title="Credit Card Reconciliation" />
+       <ReconTable 
+          transactions={reconRows} 
+          title="Credit Card Reconciliation" 
+        />
       </div>
     </AppLayout>
   );
