@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import AppLayout from '@/components/layout/AppLayout';
 import ReconTable from '@/components/reconciliation/ReconTable';
-import { CREDIT_TRANSACTIONS } from '@/data/mock';
 import { mapToReconRows } from '@/data/mock';
 import { cn } from '@/lib/utils';
 
@@ -47,7 +46,7 @@ export default function CreditReconPage() {
             ))}
           </nav>
         </div>
-        <ReconTable transactions={reconRows} />
+        <ReconTable transactions={rows} title="Credit Card Reconciliation"  />
       </div>
     </AppLayout>
   );
